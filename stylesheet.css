@@ -1,0 +1,933 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'poppins', sans-serif;
+}
+body {
+    color: #ededed;
+    background: #081b29;
+}
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 10%;
+    background: #253557;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+.logo {
+    position: relative;
+    font-size: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    cursor:default;
+    opacity: 0;
+    animation: slideRight 1s ease forwards;
+}
+.navbar a {
+    display: inline-block;
+    font-size: 25px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    margin-left: 35px;
+    transition: .3s;
+    opacity: 0;
+    animation: slideTop .5s ease forwards;
+    animation-delay: calc(.2s * var(--i));
+}
+.navbar a:hover {
+    color: rgb(26, 204, 216);
+}
+.home {
+    position: relative;
+    width: 100%;
+    justify-content: space-between; 
+    height: 100vh;
+    background: url(cc8.png) no-repeat; 
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center; 
+    padding: 120px 5% 0; /* Updated padding */
+    justify-content: space-evenly; /* Added for alignment */
+}
+/* ADD THESE NEW RULES */
+.home-img {
+    width: 45%; 
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    animation: slideLeft 1s ease forwards;
+    animation-delay: 2s; 
+}
+
+.home-img img {
+    max-width: 400px;
+    height: auto;
+    border-radius: 50%; 
+    box-shadow: 0 0 25px #0ef, 0 0 50px #0ef; 
+}
+.home-content {
+    max-width: 600px;
+}
+.home-content h3 {
+    font-size: 32px;
+    font-weight: 700;
+    opacity: 0;
+    animation: slideBottom 1s ease forwards;
+    animation-delay: .7s;
+}
+.home-content h2 { /*changed to h2 */
+    font-size: 56px;
+    font-weight: 700;
+    margin: -3px 0;
+}
+.home-content h3:nth-of-type(2) {
+    margin-bottom: 30px; /* Changed margin: bottom to margin-bottom */
+    animation: slideTop 1s ease forwards;
+    animation-delay: .7s;
+}
+.home-content h3 span {
+    color: #0ef;
+}
+.home-content h2 { /* Changed h1 to h2 to match HTML */
+    font-size: 56px;
+    font-weight: 700;
+    margin: -3px 0;
+    opacity: 0;
+    animation: slideRight 1s ease forwards;
+    animation-delay: 1s;
+}
+.home-content p {
+    font-size: 20px;
+    opacity: 0;
+    animation: slideRight 1s ease forwards;
+    animation-delay: 1s;
+}
+.home-sci a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 2px solid #0ef;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #0ef;
+    text-decoration: none;
+    transition: .5s ease;
+    opacity: 0;
+    animation: slideLeft 1s ease forwards;
+    animation-delay: calc(.2s * var(--i));
+    margin: 30px 15px 30px 0;
+}
+/* Fixed hover selector */
+.home-sci a:hover { 
+    background: #0ef;
+    color: #081b29;
+    box-shadow: 0 0 20px #0ef;
+}
+.btn-box {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #1e657e;
+    border-radius: 40px;
+    font-size: 16px;
+    font-display:fallback;
+    font-style: italic;
+    color: #081b29;
+    letter-spacing: 1px;
+    text-decoration: solid;
+    font-weight: 600;
+    opacity: 0;
+    animation: slideTop 1s ease forwards;
+    animation-delay: 2s;
+    box-shadow: 0 0 5px #0ef, 
+                0 0 25px #0ef
+}
+.btn-box:hover {
+    box-shadow: 0 0 5px cyan, 
+               0 0 25px cyan, 0 0 50px cyan,
+               0 0 100px cyan, 0 0 200px cyan
+}
+@keyframes slideRight {
+    0% {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+    
+@keyframes slideTop{
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    } 
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
+.about {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    padding: 10rem 9% 0; /* Added standard padding */
+}
+.about-img img {
+    padding-bottom: 10%;
+    max-width: 400pxpx;
+    height:min-content;
+    width: 50%;
+    border-radius: 6px;
+}
+.about-text h2 {
+    font-size: 40px;
+}
+.about-text h2 span {
+    color: #0ef;
+}
+.about-text h4 {
+    font-size: 29px;
+    font-weight: 300;
+    color: #0ef;
+    line-height: 1.7;
+    margin: 5px 0 30px;
+}
+.about-text p {
+    color: aliceblue;
+    font-size: 15px;
+    line-height: 1.4;
+    margin-bottom: 4rem;
+}
+.services { /* Changed #services to .services */
+    padding: 10rem 9% 0;
+}
+#services{
+    color: aliceblue;
+    font-size: 20px;
+    line-height: 1.4;
+    margin-bottom: 4rem;
+}
+.sub-title {
+    text-align: center;
+    font-size: 60px;
+    padding-bottom: 70px;
+}
+.container {
+    padding: 90px;
+}
+.services-list {
+    display: grid; /* Changed to grid */
+    /* FIX 8: Corrected typo 1fe to 1fr and changed display to grid */
+    grid-template-columns: repeat(auto-fit, minmax(259px, 1fr)); 
+    gap: 40px;
+    margin-top: 50px;
+}
+.services-list div {
+    background-color: transparent;
+    padding: 40px;
+    font-size: 13px;
+    font-weight: 13px;
+    border-right: 10px;
+    border-radius: 20px;
+    transition: background 0.5s, transform 0.5s;
+    /* FIX 9: Corrected invalid hex code */
+    box-shadow: 1px 1px 20px rgba(0, 179, 255, 0.4),
+     1px 1px 40px rgba(0, 83, 184, 0.2); 
+}
+.services-list div i {
+    font-size: 50px;
+    margin-bottom: 30px;
+}
+.services-list div h2 {
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+.services-list div a {
+    text-decoration: none;
+    color: #0000; /* Changed color to match theme */
+    font-size: 16px;
+    margin-top: 20px;
+    display: inline-block;
+}
+.read {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #0ef;
+    border-radius: 40px;
+    font-size: 16px;
+    color: #081b29;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0; 
+    /* Removed animation opacity to show button */
+   animation: slideTop 1s ease forwards;
+   animation-delay: 2s;
+    box-shadow: 0 0 5px #0ef,
+     0 0 25px #0ef;
+}
+.read:hover {
+    box-shadow: 0 0 50px cyan,
+     0 0 25px cyan, 0 0 50px cyan,
+      0 0 100px cyan, 0 0 200px cyan
+}
+.services-list div:hover {
+    transform: translateY(-10px);
+}
+.section{
+    display: flex;
+    flex-wrap: wrap;
+}
+.skills-section { /* New class added to HTML to wrap both containers */
+    display: grid;
+    flex-wrap: wrap;
+    padding: 10rem 9% 0;
+}
+.container1 {
+    width: 600px;
+    height: 500px;
+    padding: 75px 90px;
+    margin-left: 120px;
+}
+.heading1 {
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 10px;
+    text-decoration-thickness: 5px;
+    margin-bottom: 50px;
+}
+.bar{
+    font-size: 23px;
+}
+.Technical-bars .bar {
+    margin: 40px 0; /* Combined margin properties */
+}
+.Technical-bars .bar:first-child {
+    margin-top: 0;
+}
+.Technical-bars .bar:last-child {
+    margin-bottom: 0;
+}
+.Technical-bars .bar .info {
+    margin-bottom: 5px; /* Fixed margin property */
+}
+.Technical-bars .bar .info span {
+    font-size: 17px;
+    font-weight: 500;
+    animation: showText 0.5s 1s linear forwards;
+    opacity: 0;
+}
+.Technical-bars .bar .progress-line {
+    position: relative;
+    border-radius: 10px;
+    width: 100%;
+    height: 5px;
+    background-color: #000000;
+    animation: animate-line 1s cubic-bezier(1, 0, 0.5, 1) forwards; /* Renamed to avoid conflict */
+    transform: scaleX(0);
+    transform-origin: left;
+}
+/* Keyframe for the line appearance */
+@keyframes animate-line {
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+.Technical-bars .bar .progress-line span {
+    height: 100%;
+    background-color: #0ef;
+    position: absolute;
+    border-radius: 10px;
+    /* FIX 10: Renamed animation to differentiate line growth from bar fill */
+    animation: animate-fill 1s 1s cubic-bezier(1, 0, 0.5, 1) forwards; 
+    transform: scaleX(0);
+    transform-origin: left;
+}
+/* Keyframe for the span (fill) appearance */
+@keyframes animate-fill {
+    100% {
+        transform: scaleX(1);
+    }
+}
+.progress-line.html span {
+    width: 90%;
+}
+.progress-line.css span {
+    width: 60%;
+}
+.progress-line.javascript span {
+    width: 85%;
+}
+.progress-line.python span {
+    width: 50%; /* Adjusted to 50% based on your HTML, was 90% */
+}
+.progress-line.react span {
+    width: 75%;
+}
+.progress-line span::after {
+    position: absolute;
+    padding: 1px 8px;
+    color: #fff;
+    font-size: 12px;
+    border-radius: 3px;
+    top: -28px;
+    right: -20px; /* Changed right: -20px to right: 0 to position correctly */
+    background: #000; /* Added background for visibility */
+    animation: showText 0.5s 1.5s linear forwards;
+    opacity: 0;
+}
+/* Corrected content for the percentages */
+.progress-line.html span::after {
+    content: "90%";
+}
+.progress-line.css span::after {
+    content: "60%";
+}
+.progress-line.javascript span::after {
+    content: "85%";
+}
+.progress-line.python span::after {
+    content: "50%"; /* Corrected content */
+}
+.progress-line.react span::after {
+    content: "75%";
+}
+
+.progress-line span::before {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 0;
+    border: 7px solid transparent;
+    border-bottom-width: 0px;
+    border-right-width: 0px;
+    border-top-color: #000;
+    top: -10px;
+    right: 0;
+    animation: showText 0.5s 1.5s linear forwards;
+    opacity: 0;
+}
+@keyframes showText {
+    100% {
+        opacity: 1;
+    }
+}
+
+
+.radial-bars {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-evenly;
+    align-items: flex-start;
+}
+.radial-bars .radial-bar {
+    width: 50%;
+    height: 170px;
+    margin-bottom: 10px;
+    position: relative;
+}
+.radial-bars .radial-bar svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* FIX 11: Corrected typo 'tranform' to 'transform' */
+    transform: translate(-50%, -50%) rotate(-90deg);
+    width: 120px;
+    height: 160px;
+}
+.radial-bars .radial-bar .progress-bar {
+    stroke-width: 10;
+    stop-color:  black; /* Changed stop-color to stroke */
+    fill: transparent;
+    stroke-dasharray: 502;
+    stroke-dashoffset: 502; /* Base value should be 0 or 502 depending on animation */
+    stroke-linecap: round;
+     animation: animate-bar 1s linear forwards;
+}
+/* The base circle should not animate, only the path */
+
+@keyframes animate-bar {
+    100% {
+        stroke-dashoffset: -1;
+    }
+}
+*/
+.path {
+    stroke-width: 10;
+    stroke: #0ef;
+    fill: transparent;
+    stroke-dasharray: 502; /* Circumference of circle with r=80 */
+    stroke-dashoffset: 502; /* Start fully hidden */
+    stroke-linecap: round;
+}
+
+/* Path Animation Keyframes (Circumference 2 * PI * 80 ≈ 502.65) */
+/* 90% = 502 * 0.10 = 50.2 */
+.path-1{animation: animate-path1 1s 1s linear forwards;}
+.path-2{animation: animate-path2 1s 1s linear forwards;}
+.path-3{animation: animate-path3 1s 1s linear forwards;}
+.path-4{animation: animate-path4 1s 1s linear forwards;}
+@keyframes animate-path1 {
+    100% {
+        stroke-dashoffset: 50;; 
+    }
+}
+@keyframes animate-path2 { 
+    100% {
+        stroke-dashoffset: 175;;
+    }
+}
+
+@keyframes animate-path3 { 
+    100% {
+        stroke-dashoffset: 125;; 
+    }
+}
+@keyframes animate-path4 {
+    100% {
+        stroke-dashoffset: 75;;
+    }
+}
+
+.radial-bars .percentage {
+    position: absolute;
+    top: 50%;
+    left: 50%; /* Added left: 50% */
+    transform: translate(-50%, -50%);
+    font-size: 17px;
+    font-weight: 500;
+    animation: showText 0.5s 1s linear forwards;
+    opacity: 0;
+}
+.radial-bars .text {
+    width: 100%;
+    position: absolute;
+    text-align: center;
+    left: 50%;
+    bottom: -5px;
+    transform: translateX(-50px); /* Corrected from -50px to -50% */
+    font-size: 17px;
+    font-weight: 500;
+    animation: showText 0.5s 1s linear forwards;
+    opacity: 0;
+}
+
+
+
+/* --- Portfolio Section --- */
+.portfolio {
+    padding: 10rem 9% 0; /* Added standard padding */
+}
+.main-text {
+    padding-top: 130px;
+    margin-top: 10px; /* Removed unnecessary margin */
+}
+.main-text h2 {
+    font-size: 60px;
+    line-height: 1;
+    text-align: center;
+}
+.main-text h2 span {
+    color: #0ef;
+}
+.portfolio-content {
+    display: grid;
+    /* FIX 12: Ensure grid works well with the new .portfolio-box class */
+    grid-template-columns: repeat(auto-fit, minmax(350px, auto)); 
+    gap: 2.5rem;
+    margin-top: 30px;
+}
+
+/* Changed .row to .portfolio-box to match HTML fix */
+.portfolio-box { 
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 25px rgba(26, 204, 216, 0.2);
+}
+.portfolio-box img {
+    width: 100%;
+    border-radius: 8px;
+    display: block;
+    transition: transform 0.5s;
+    height: 300px; /* Added fixed height for uniformity */
+    object-fit: cover;
+}
+.layer {
+    width: 100%;
+    height: 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.1), #0ef); /* Adjusted gradient start */
+    position: absolute;
+    border-radius: 8px;
+    left: 0;
+    bottom: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 40px;
+    transition: height 0.5s;
+}
+.layer h5 {
+    color: #000;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+.layer p {
+    color: #000;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+.layer a i { /* Targeted the anchor's icon */
+    color: #ff004f; /* Dark icon color */
+    margin-top: 20px;
+    font-size: 20px;
+    background: #fff;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+.portfolio-box:hover img { /* Changed .row:hover to .portfolio-box:hover */
+    transform: scale(1.1);
+}
+.portfolio-box:hover .layer { /* Changed .row:hover to .portfolio-box:hover */
+    height: 100%;
+}
+
+/* --- Contact Section --- */
+.contact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 3rem;
+    padding-left: 30px;
+      /* Replaced left/top padding with standard section padding */
+    margin-top: 130px;
+}
+.contact-text h2 {
+    font-size: 90px; /* Reduced font size from 90px for better fit */
+    line-height: 1;
+    text-align: center; /* Aligned left to work with grid */
+}
+.contact-text h2 span {
+    color: #0ef;
+}
+.contact-text h4 {
+    margin: 15px 0;
+    color: rgb(228, 228, 228);
+    font-size: 20px; /* Fixed font: size property */
+    font-weight: 600;
+}
+.contact-text p {
+    color: rgb(177, 177, 177);
+    font-size: 20px;
+    line-height: 30px;
+    margin-bottom: 2rem;
+}
+.contact-list {
+    margin-bottom: 3rem;
+}
+.contact-list li { /* Combined redundant rules */
+    margin-bottom: 10px;
+    display: block; /* Changed to flex to align icon and text */
+    align-items: center;
+}
+.contact-list li {
+    display: inline-block;
+    color: #0ef;
+    font-size: 20px;
+    font-weight: 600;
+    transition: all .40s ease;
+    margin-right: 15px; /* Added spacing */
+}
+.contact-list li a:hover {
+    transform: scale(1.01) translateY(-5px);
+    color: #0ef;
+}
+.contact-icons i { /* Changed .contact-icons i to better target the anchor */
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    background: transparent;
+    border: 2px solid #0ef;
+    border-radius: 50%;
+    font-size: 20px;
+    color: #0ef;
+    text-decoration: none;
+    transition: .5s ease;
+    opacity: 0; /* Set opacity to 1 to show icons */
+    margin: 30px 15px 30px 0;
+}
+.contact-icons i:hover {
+    background: #0ef;
+    color: #000;
+    box-shadow: 0 0 20px #0ef;
+}
+.contact-form {
+    position: relative;
+}
+.contact-form form {
+    width: 100%; /* Ensure form takes available space */
+}
+.contact-form form input, .contact-form form textarea {
+    border: none;
+    outline: none;
+    width: 90%;
+    padding: 18px;
+    background: #555557;
+    color: #000;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    border-radius: 0.5rem;
+}
+.contact-form textarea {
+    resize: none;
+    height: 220px;
+}
+.contact-form form .send {
+    display: inline-block;
+    padding: 14px 60px;
+    background: #0ef;
+    border-radius: 40px;
+    font-size: 18px;
+    color: #081b29;
+    letter-spacing: 1px;
+    text-decoration: none;
+    font-weight: 600;
+    opacity: 0; /* Set opacity to 1 to show button */
+    box-shadow: 0 0 5px #0ef, 0 0 25px #0ef;
+    cursor: pointer; 
+    animation: slideTop 1s ease forwards;
+    animation-delay: 2s;
+    box-shadow: 0 0 #0ef,
+    0 0 25px#0ef;
+
+}
+.contact-form .send:hover {
+    box-shadow: 0 0 5px cyan,
+     0 0 25px cyan, 0 0 50px cyan,
+      0 0 100px cyan, 0 0 200px cyan;
+}
+
+/* --- Footer and Scroll to Top --- */
+.last-text {
+    width: 100%;
+    text-align: center;
+    padding: 25px 0;
+    background: #051129;
+    font-weight: 300;
+    margin-top: 70px;
+}
+.top {
+    position: fixed;
+    bottom: 2.1rem;
+    right: 2.1rem;
+}
+.top i {
+    color: #000;
+    background: #0ef;
+    font-size: 2rem;
+    padding: 10px;
+    border-radius: 0.5rem;
+}
+
+
+/* --- ANIMATION KEYFRAMES --- */
+@keyframes slideRight {
+    0% {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+@keyframes slideLeft {
+    0% {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0px);
+        opacity: 1;
+    }
+}
+@keyframes slideTop {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
+@keyframes slideBottom {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
+
+
+/* --- MEDIA QUERIES FOR RESPONSIVENESS --- */
+
+@media (max-width: 1200px) {
+    /* Slightly reduce padding on larger tablets */
+    .header {
+        padding: 20px 5%;
+    }
+}
+
+@media (max-width: 991px) {
+    /* Adjust padding for medium screens */
+    .home, .about, .services, .skills-section, .portfolio, .contact { /* Added missing sections */
+        padding: 10rem 5% 2rem;
+    }
+
+    .services-list {
+        /* Allow service boxes to stack easily */
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+}
+
+
+@media (max-width: 768px) {
+    /* Hide the navbar entirely on small screens */
+    .navbar {
+        display: none;
+    }
+
+    /* Stack sections vertically */
+    .about, .contact, .skills-section { /* Added skills-section here */
+        grid-template-columns: 1fr; /* Change to single column */
+        flex-direction: column;
+    }
+
+    /* Adjust Home section font sizes and padding for mobile */
+    .home {
+        padding-top: 150px;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .home-content h2 {
+        font-size: 40px;
+    }
+    .home-content h3 {
+        font-size: 28px;
+    }
+
+    /* Center and resize the About image */
+    .about-img {
+        margin: 0 auto;
+    }
+    .about-img img {
+        max-width: 80%;
+    }
+
+    .contact-form {
+        width: 100%; /* Form takes full width */
+    }
+}
+
+@media (max-width: 600px) {
+    /* Further scaling for small phones */
+    .sub-title {
+        font-size: 45px;
+    }
+
+    .container {
+        padding: 50px 20px;
+    }
+
+    /* Skills section containers take full width */
+    .container, .container1 {
+        width: 100%;
+        margin-left: 0;
+        padding: 20px;
+    }
+}
+/* === Progress Bar Styles === */
+.skill {
+  margin-bottom: 15px;   /* space between each skill block */
+}
+
+.progress {
+  background: #eee;       /* light grey background */
+  border-radius: 5px;     /* rounded corners */
+  width: 100%;            /* full width of the container */
+  height: 10px;           /* thickness of the bar */
+  margin-top: 5px;        /* space above the bar */
+}
+
+.progress-bar {
+  background: #4caf50;    /* green bar color */
+  height: 10px;           /* same thickness as progress */
+  border-radius: 5px;     /* rounded corners for the bar */
+}
+
+/* Container for each skill block */
+.skill {
+  margin-bottom: 16px;
+}
+
+/* Progress bar track */
+.progress {
+  background: #eee;
+  border-radius: 6px;
+  width: 100%;
+  height: 22px;              /* ensures space for text */
+  margin-top: 6px;
+  overflow: hidden;          /* keeps the fill inside rounded corners */
+  box-sizing: border-box;    /* consistent sizing */
+}
+
+/* Progress bar fill + text */
+.progress-bar {
+  background: #4caf50;
+  height: 100%;
+  border-radius: 6px 0 0 6px; /* rounded left edge, right handled by track */
+  display: flex;              /* enables centering text vertically */
+  align-items: center;        /* vertical centering */
+  justify-content: flex-end;  /* move text to the right end */
+  padding-right: 8px;         /* spacing from right edge */
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  white-space: nowrap;        /* keeps “75%” on one line */
+}
